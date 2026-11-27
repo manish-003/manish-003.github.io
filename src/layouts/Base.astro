@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../site';
+import cat from '../assets/cat.svg?raw';
 interface Props { title?: string; description?: string; }
 const { title, description = SITE.description } = Astro.props;
 const full = title ? `${title} · ${SITE.name}` : SITE.name;
@@ -22,7 +23,7 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
   </head>
   <body>
     <header class="site">
-      <a class="brand" href="/">Manish S N</a>
+      <a class="brand" href="/"><span class="mark" set:html={cat} />Manish S N</a>
       <nav aria-label="Primary">
         <a href="/work/">Work</a>
         <a href="/blog/">Blog</a>
