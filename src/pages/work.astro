@@ -27,28 +27,23 @@ const older = [
 
   <section id="work">
     <h2>Work</h2>
-    <p><strong>Zoho Corporation</strong>, Chennai. Member of Technical Staff, Developer (Backend), Mail DLP, since May 2024. Software Development Intern, Jan to May 2024. Mail DLP inspects mail data in transit, so latency is a hard constraint.</p>
+    <p><strong>Zoho Corporation</strong>, Chennai. Member of Technical Staff, Developer (Backend), Mail DLP, since May 2024; intern before that. Mail DLP inspects mail in transit, so latency is a hard constraint. A few things I've worked on:</p>
 
     <article class="item">
-      <h3>Attachment processing and Apache Tika</h3>
-      <p>Redesigned the attachment-processing flow of the DLP engine and own all attachment-related features. Wrote custom Tika parsers and content handlers. Upstream work in Tika added recovery of partially parsed documents, custom OCR, selective metadata inclusion and exclusion, embedded-hyperlink extraction and encrypted-file handling.</p>
+      <h3>Attachments and Apache Tika</h3>
+      <p>I own the attachment pipeline of the DLP engine: custom Tika parsers and handlers, plus fixes sent upstream to Tika itself (see below).</p>
     </article>
     <article class="item">
-      <h3>Large-rule matching throughput</h3>
-      <p>A single monolithic YARA rule covering all sensitive information types is evaluated sequentially. I proposed splitting it across servers and measured scan time against split count. In a benchmark on 4 MB of content and 300 types, scan time fell from 39.6 s to 7.2 s, with no further gain beyond eight splits. That is a benchmark figure, not a production one.</p>
+      <h3>Rule matching at scale</h3>
+      <p>Splitting one huge YARA rule across servers cut a 4 MB scan from about 40 s to about 7 s in benchmarks. Separately, a modified, compressed Aho–Corasick automaton for keyword dictionaries; paper and patent in preparation.</p>
     </article>
     <article class="item">
-      <h3>Multilingual document fingerprinting</h3>
-      <p>Built from the research literature. A custom single-pass tokenizer fuses lowercasing, stopword removal, char-gramming and hashing. Hand-written logic covers surrogate pairs, word-gram to char-gram fallback on long words, per-character break and ignore rules (in-word hyphens and apostrophes are dropped without splitting, so "mail-man" and "mailman" hash identically) and script-aware boundaries: Japanese is cut at kana-to-kanji transitions, and Chinese is treated as one word with char-gram fallback.</p>
-      <p>Against an equivalent Lucene analysis chain on 3 MB the median was 65.4 ms versus 69.3 ms, about 6% faster. The gain is modest. I wrote it for fine-grained control of behaviour: Lucene is modular and flexible, this is fused and specific.</p>
+      <h3>Document fingerprinting</h3>
+      <p>Built from the research literature with a hand-written single-pass, multilingual tokenizer. About 6% faster than an equivalent Lucene chain on 3 MB. The point was control over behaviour, not speed.</p>
     </article>
     <article class="item">
-      <h3>Dictionary matching</h3>
-      <p>A modified, compressed Aho–Corasick automaton for keyword dictionary matching. Paper and patent filing in preparation.</p>
-    </article>
-    <article class="item">
-      <h3>Containerization and operations</h3>
-      <p>Containerized the DLP engine microservice with Docker and added automated certificate rotation, connection draining and central logging, none of which existed before. Leading the build migration from Ant to Gradle. Introduced local LLM inference (llama.cpp server) for custom workflows and scouted ML-based DLP classification, concluding that it needs GPU hardware to be viable.</p>
+      <h3>Containers and tooling</h3>
+      <p>Moved the DLP engine microservice to Docker, with certificate rotation, connection draining and central logging. Leading the Ant to Gradle migration. Introduced local LLM inference for internal workflows.</p>
     </article>
 
     <h3>Skills</h3>
