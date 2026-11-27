@@ -56,7 +56,7 @@ Backend engineer (Java, Linux/FOSS) building high-throughput content-inspection 
 Estancia IT Park, Chennai \textit{(Software Development Intern: Jan 2024 -- May 2024)}
 \begin{itemize}[leftmargin=0.60cm]
 	\item \textbf{Redesigned the attachment processor} of the DLP engine, which inspects mail \textbf{data in transit}; own all attachment-related features, queries and improvements. Wrote custom Tika parsers and content handlers, and \textbf{contributed to Apache Tika} itself more than once in the process, to enable recovery of partially parsed documents, custom OCR, selective metadata handling, embedded link processing and encryption handling. My commits were accepted into the Apache Tika repository.
-	\item \textbf{Identified a content-processing bottleneck:} (a monolithic YARA rule) and fixed it by splitting the rule across servers, cutting 4\,MB / 300-SIT scan time from \textbf{39.6\,s to 7.2\,s (5.5$\times$)} in benchmarks.
+	\item \textbf{Identified a content-processing bottleneck} (a monolithic regex rule) and fixed it by splitting the rule across servers, cutting 4\,MB / 300-SIT scan time from \textbf{39.6\,s to 7.2\,s (5.5$\times$)} in benchmarks.
 	\item \textbf{Built multilingual document fingerprinting} from scratch from the research literature, with a custom single-pass tokenizer (collector architecture) fusing lowercasing, stopword removal, char-gramming and hashing, with manual surrogate-pair handling, per-character break/ignore rules and script-aware boundaries (kana-to-kanji cuts for Japanese, char-gram fallback for long words and Chinese); median 65.4\,ms versus 69.3\,ms for an equivalent Lucene analysis chain on 3\,MB.
 	\item \textbf{Invented a modified, compressed Aho--Corasick automaton} for the keyword dictionary feature that matches directly on the compressed structure, without rebuilding the tree, covering 12,000 key phrases against 4\,MB of content in real time with minimal RAM and stored-trie size; paper and patent filings in preparation.
 	\item \textbf{Pioneered adoption} of new technologies: \textbf{led Docker adoption}, by containerizing the DLPEngine microservice and adding automated certificate rotation, connection draining and central logging, none of which existed before; driving the build \textbf{migration to Gradle}. Introduced \textbf{local LLM inference} for custom workflows and wrote an internal company article on running models locally: model and quantization selection, multimodal projector (mmproj) files, and MoE architectures.
@@ -75,7 +75,7 @@ Estancia IT Park, Chennai \textit{(Software Development Intern: Jan 2024 -- May 
 \section{\textbf{SKILLS}}
 \begin{itemize}[leftmargin=0.60cm]
 \item\textbf{Languages:} Java, Python, C, C++, Bash, SQL
-\item\textbf{Content \& search:} Apache Tika, Lucene, metadata/embedded-content extraction, document fingerprinting, Aho--Corasick, regex/YARA
+\item\textbf{Content \& search:} Apache Tika, Lucene, metadata/embedded-content extraction, document fingerprinting, Aho--Corasick, regex
 \item\textbf{Data \& messaging:} HBase, Redis, ZooKeeper; pub/sub on Zoho's in-house Kafka-like queue (consumer registration, sync); ROS topics
 \item\textbf{Build \& deploy:} Docker, Gradle, Ant, Git, Hg, Linux, nginx, AWS (in progress); self-hosted Calibre-Web and Vikunja on an Oracle Cloud ARM VPS
 \item\textbf{ML:} llama.cpp, embedding models (BERT, DistilBERT, RoBERTa), Vector DB (Milvus), fine-tuning
