@@ -2,10 +2,11 @@
 import '../styles/global.css';
 import { SITE } from '../site';
 import cat from '../assets/cat.svg?raw';
-interface Props { title?: string; description?: string; }
-const { title, description = SITE.description } = Astro.props;
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; }
+const { title, description = SITE.description, type = 'website' } = Astro.props;
 const full = title ? `${title} · ${SITE.name}` : SITE.name;
 const canonical = new URL(Astro.url.pathname, SITE.url);
+const ogImage = new URL('/og.png', SITE.url);
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +17,13 @@ const canonical = new URL(Astro.url.pathname, SITE.url);
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Blog" href="/rss.xml" />
