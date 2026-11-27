@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site';
+interface Props { title?: string; description?: string; }
+const { title, description = SITE.description } = Astro.props;
+const full = title ? `${title} · ${SITE.name}` : SITE.name;
+const canonical = new URL(Astro.url.pathname, SITE.url);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Blog" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Books" href="/books/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <header class="site">
+      <a class="brand" href="/">Manish S N</a>
+      <nav aria-label="Primary">
+        <a href="/#work">Work</a>
+        <a href="/#projects">Projects</a>
+        <a href="/blog/">Blog</a>
+        <a href="/books/">Books</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="site">
+      <p>© {new Date().getFullYear()} Manish S N. No trackers, no client-side JavaScript.
+        <a href="/rss.xml">Blog RSS</a> · <a href="/books/rss.xml">Books RSS</a></p>
+    </footer>
+  </body>
+</html>

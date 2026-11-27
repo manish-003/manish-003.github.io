@@ -1,0 +1,98 @@
+\documentclass[a4paper,11pt]{article}
+
+% ---------- MARGINS ---------- %
+\usepackage[margin=1.5cm]{geometry}
+\pagestyle{empty}
+
+% ---------- ALIGNMENT ---------- %
+\usepackage[document]{ragged2e}
+\usepackage{multicol}
+\usepackage{tabto}
+
+% ---------- LISTS ---------- %
+\usepackage{enumitem}
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\setlist{nosep}
+\setlength{\itemsep}{0pt}
+
+% ---------- SPACING ---------- %
+\setlength{\parindent}{0pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+
+% ---------- HYPERLINKS ---------- %
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=red,urlcolor=blue}
+
+% ---------- SECTION ---------- %
+\usepackage{titlesec}
+\titleformat{\section}{\vspace{-4pt}\scshape}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% ---------- ATS FRIENDLY ---------- %
+\ifdefined\pdfgentounicode\pdfgentounicode=1\fi
+
+\begin{document}
+
+% ---------- NAME ---------- %
+\begin{center}
+	\textbf{\huge \href{https://manishsn.in}{MANISH S N}}
+
+	\vspace{0.1cm}
+
+	\href{https://manishsn.in}{manishsn.in}\hfill\href{mailto:contact@manishsn.in}{contact@manishsn.in}\hfill\href{https://github.com/manish-003}{github.com/manish-003}\hfill\href{https://www.linkedin.com/in/manishsn}{linkedin}
+\end{center}
+
+% ---------- SUMMARY ---------- %
+Backend engineer (Java, Linux/FOSS) building high-throughput content-inspection pipelines for Zoho Mail DLP: attachment parsing, metadata and embedded-content extraction, and real-time matching over large rule and dictionary sets. Apache Tika contributor.
+
+% ---------- EXPERIENCE ---------- %
+\section{\textbf{EXPERIENCE}}
+
+\textbf{Zoho Corporation} -- MTS, Developer (Backend), Mail DLP
+\hfill May 2024 -- Present
+
+Estancia IT Park, Chennai \textit{(Software Development Intern: Jan 2024 -- May 2024)}
+\begin{itemize}[leftmargin=0.60cm]
+	\item \textbf{Redesigned the attachment processor} of the DLP engine, which inspects mail \textbf{data in transit}; own all attachment-related features, queries and improvements. Wrote custom Tika parsers and content handlers, and \textbf{contributed to Apache Tika} itself more than once in the process, to enable recovery of partially parsed documents, custom OCR, selective metadata handling, embedded link processing and encryption handling. My commits were accepted into the Apache Tika repository.
+	\item \textbf{Identified a content-processing bottleneck:} (a monolithic YARA rule) and fixed it by splitting the rule across servers, cutting 4\,MB / 300-SIT scan time from \textbf{39.6\,s to 7.2\,s (5.5$\times$)} in benchmarks.
+	\item \textbf{Built multilingual document fingerprinting} from scratch from the research literature, with a custom single-pass tokenizer (collector architecture) fusing lowercasing, stopword removal, char-gramming and hashing, with manual surrogate-pair handling, per-character break/ignore rules and script-aware boundaries (kana-to-kanji cuts for Japanese, char-gram fallback for long words and Chinese); median 65.4\,ms versus 69.3\,ms for an equivalent Lucene analysis chain on 3\,MB.
+	\item \textbf{Invented a modified, compressed Aho--Corasick automaton} for the keyword dictionary feature that matches directly on the compressed structure, without rebuilding the tree, covering 12,000 key phrases against 4\,MB of content in real time with minimal RAM and stored-trie size; paper and patent filings in preparation.
+	\item \textbf{Pioneered adoption} of new technologies: \textbf{led Docker adoption}, by containerizing the DLPEngine microservice and adding automated certificate rotation, connection draining and central logging, none of which existed before; driving the build \textbf{migration to Gradle}. Introduced \textbf{local LLM inference} for custom workflows and wrote an internal company article on running models locally: model and quantization selection, multimodal projector (mmproj) files, and MoE architectures.
+	\item \textbf{Scouted new capabilities} for the team and proposed \textbf{ML-based DLP classification:} benchmarked Milvus vector lookup (53\% F1), a fine-tuned DistilBERT head (83\% micro F1) and an internal model fine-tuned on custom categories (88--96\% accuracy, 0.02\,MB/s on CPU), concluding GPU hardware is required; explored embedding models (BERT, DistilBERT, RoBERTa, GLiNER).
+\end{itemize}
+
+% % ---------- PROJECTS ---------- %
+% \section{\textbf{PROJECT}}
+
+% \textbf{Sentry Bot} (final-year project) -- ROS, OpenCV, Arduino, C
+% \begin{itemize}[leftmargin=0.60cm]
+% 	\item Autonomous sentry turret with a custom target-lock algorithm: the gun locks on the target to suppress recoil-induced jitter and re-aims only when the target leaves a nested inner bounding box (dead zone) within the detection box.
+% \end{itemize}
+
+% ---------- SKILLS ---------- %
+\section{\textbf{SKILLS}}
+\begin{itemize}[leftmargin=0.60cm]
+\item\textbf{Languages:} Java, Python, C, C++, Bash, SQL
+\item\textbf{Content \& search:} Apache Tika, Lucene, metadata/embedded-content extraction, document fingerprinting, Aho--Corasick, regex/YARA
+\item\textbf{Data \& messaging:} HBase, Redis, ZooKeeper; pub/sub on Zoho's in-house Kafka-like queue (consumer registration, sync); ROS topics
+\item\textbf{Build \& deploy:} Docker, Gradle, Ant, Git, Hg, Linux, nginx, AWS (in progress); self-hosted Calibre-Web and Vikunja on an Oracle Cloud ARM VPS
+\item\textbf{ML:} llama.cpp, embedding models (BERT, DistilBERT, RoBERTa), Vector DB (Milvus), fine-tuning
+\end{itemize}
+
+% ---------- EDUCATION ---------- %
+\section{\textbf{EDUCATION}}
+
+\textbf{B.E. Robotics \& Automation}, Anna University (Rajalakshmi Engineering College, founding batch), CGPA 8.51 (First Class with Distinction)
+\hfill 2020 -- 2024
+
+% ---------- ACHIEVEMENTS---------- %
+\section{\textbf{HONOURS \& EXTRAS}}
+\begin{itemize}[leftmargin=0.60cm]
+	\item BAJA SAE India (2023--2024), Head of Electrical Team: redesigned the vehicle's electrical system from scratch; passed all technical inspections, 20 clean laps in the final round
+	\item WorldSkills India, Cloud Computing (Skill 14)\hfill(currently competing)
+	\item State 2nd, Thulir Vinadi Vina science quiz (2019); first prize, INSPIRE Internship Camp, DST (2018)
+\end{itemize}
+
+\end{document}

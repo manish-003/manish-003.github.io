@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../site';
+const books = (await getCollection('books', (b) => !b.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const stars = (n: number) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n));
+---
+<Base title="Books" description="Book reviews.">
+  <h1>Books</h1>
+  <p class="meta"><a href="/books/rss.xml">RSS</a> · <a href={SITE.goodreads} rel="me">Goodreads</a> · <a href={SITE.hardcover} rel="me">Hardcover</a></p>
+  <ul class="plain">
+    {books.map((b) => (
+      <li><a href={`/books/${b.id}/`}>{b.data.title}</a>, {b.data.author}<br />
+        <small><span aria-label={`${b.data.rating} out of 5`}>{stars(b.data.rating)}</span> · <time datetime={b.data.date.toISOString()}>{b.data.date.toISOString().slice(0, 10)}</time></small></li>
+    ))}
+  </ul>
+</Base>
