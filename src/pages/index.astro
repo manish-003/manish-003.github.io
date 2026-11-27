@@ -10,7 +10,7 @@ const books = (await getCollection('books', (b) => !b.data.draft)).sort(byDate).
 <Base>
   <header>
     <h1>Hi, I'm Manish</h1>
-    <p class="lede">I write backend code for a living, read a lot, and tinker with Linux. This is where I keep notes, book reviews and my work.</p>
+    <p class="lede">Backend developer. I spend my days making mail scanning fast, and my evenings with books and a terminal. Notes, reviews and some work live here.</p>
     <ul class="links">
       <li><a href="/work/">Work and projects</a></li>
       <li><a href="/Manish_S_N_Resume.pdf">Resume (PDF)</a></li>
@@ -21,12 +21,10 @@ const books = (await getCollection('books', (b) => !b.data.draft)).sort(byDate).
 
   <section id="about">
     <h2>About</h2>
-    <p>I crave intellectual stimulation, freedom to innovate and opportunities to solve challenging puzzles.</p>
-    <p>The best way to know about me is to meet me in person. I won't ask you to judge me on some text you saw on the internet, because I wouldn't do it myself with the amount of fake accounts and copy-pasted bios these days.</p>
-    <p>Linux is my daily driver, on current releases, so I meet bugs early and report them upstream.</p>
-    <p>Languages: Tamil (fluent), English (fluent), Hindi (intermediate).</p>
-    <p>I like solving problems from first principles, at the lowest level I can reach. I chose robotics because it let me explore several disciplines at once: mechanics, electronics, control and software. That habit carries over to my work at Zoho. When a tokenizer, a rule engine or a dictionary matcher is too slow or too rigid, I ask what the data and the machine actually need, and build that.</p>
-    <p>My interests are embodied physical AI and neurosymbolic systems for robotic control. Robotics (ROS, SLAM, Sentry Bot, the BAJA electrical design) and content matching are the two threads I want to connect.</p>
+    <p>I like knowing why something works, so I tend to go down to the lowest level I can reach. That is how I ended up in robotics (a bit of mechanics, electronics, control and software in one place), and it is why a slow tokenizer or a matcher that is too rigid usually makes me ask what the data and the machine actually need.</p>
+    <p>I run current Linux releases as my daily driver, which means I meet bugs early and now and then report them upstream.</p>
+    <p>Lately I keep wondering how robots could reason a little instead of only reacting. Robots and content matching feel like two ends of the same problem, and I'd like to connect them someday.</p>
+    <p>I'd rather you met me than judged me by a paragraph online. Tamil, English and a bit of Hindi will all do.</p>
   </section>
 
   <section id="writing">

@@ -7,5 +7,5 @@ export const SITE = {
   goodreads: 'https://www.goodreads.com/manish003',
   hardcover: 'https://hardcover.app/@manish',
   description:
-    'Backend engineer at Zoho (Mail DLP). Apache Tika contributor. Linux and FOSS.',
+    'Backend developer. Fast mail scanning by day, books and Linux by night.',
 };
