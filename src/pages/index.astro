@@ -81,6 +81,7 @@ const older = [
     </ul>
     <h3>Ubuntu</h3>
     <p>Reported <a href="https://bugs.launchpad.net/ubuntu/+source/libp11/+bug/2163152">LP #2163152</a>: a libp11 update in Noble left the PKCS#11 engine as the process-wide default for RSA and EC, which broke EAP-TLS Wi-Fi with TPM-backed keys. The fix has been released for Noble.</p>
+    <p>Contributed to <a href="https://bugs.launchpad.net/ubuntu/+source/tpm2-pkcs11/+bug/2167891">LP #2167891</a> (tpm2-pkcs11, the same failure seen from the other side): confirmed it on Ubuntu 26.04 with OpenSSL 3.5.5, reproduced it outside wpa_supplicant with <code>openssl req -engine pkcs11</code>, and tested a candidate patch.</p>
   </section>
 
   <section id="projects">
