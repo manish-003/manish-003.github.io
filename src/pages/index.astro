@@ -81,8 +81,7 @@ const older = [
       <li>Listed as a contributor in the release pages for <a href="https://tika.apache.org/3.2.2/index.html">Tika 3.2.2</a> and <a href="https://tika.apache.org/3.3.0/index.html">Tika 3.3.0</a>.</li>
     </ul>
     <h3>Ubuntu</h3>
-    <p>Reported <a href="https://bugs.launchpad.net/ubuntu/+source/libp11/+bug/2163152">LP #2163152</a>: a libp11 update in Noble left the PKCS#11 engine as the process-wide default for RSA and EC, which broke EAP-TLS Wi-Fi with TPM-backed keys. The fix has been released for Noble.</p>
-    <p>Contributed to <a href="https://bugs.launchpad.net/ubuntu/+source/tpm2-pkcs11/+bug/2167891">LP #2167891</a> (tpm2-pkcs11, the same failure seen from the other side): confirmed it on Ubuntu 26.04 with OpenSSL 3.5.5, reproduced it outside wpa_supplicant with <code>openssl req -engine pkcs11</code>, and tested a candidate patch.</p>
+    <p>I report bugs I run into and add to existing ones. Two I hit after an upgrade, where EAP-TLS Wi-Fi with a TPM-backed key stopped working: <a href="https://bugs.launchpad.net/ubuntu/+source/libp11/+bug/2163152">libp11 #2163152</a> and <a href="https://bugs.launchpad.net/ubuntu/+source/tpm2-pkcs11/+bug/2167891">tpm2-pkcs11 #2167891</a>.</p>
   </section>
 
   <section id="projects">
