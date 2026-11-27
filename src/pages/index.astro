@@ -1,27 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { SITE } from '../site';
-import { pinnedRepos } from '../lib-github';
 
-const repos = await pinnedRepos('manish-003', ['bookference-bot', 'xlsx-auto-fill']);
-const older = [
-  { name: 'Tortoise Bot', stack: 'ROS, Raspberry Pi', text: 'Lidar-based SLAM and navigation.', href: 'https://rigbetellabs.com/tortoisebot/' },
-  { name: 'E-bike remote control', stack: 'Arduino, HC-05, LM-35, MIT App Inventor', text: 'Mobile-app control of an e-bike at the SIEP e-bike challenge 2022.' },
-  { name: 'Bookference Bot', stack: 'Python, BeautifulSoup, Telepot, Flask', text: 'Telegram bot that fetches book details by web scraping.', href: 'https://github.com/manish-003/bookference-bot' },
-  { name: 'Xlsx auto fill', stack: 'Python, Openpyxl, PySimpleGUI', text: 'GUI app that transfers and organizes data between Excel sheets.', href: 'https://github.com/manish-003/xlsx-auto-fill' },
-  { name: 'Azure AD Authentication Framework', stack: '.NET, C#', text: 'User authentication with Azure AD (CAFE Model project).' },
-  { name: 'e-Yantra 2022', stack: 'Octave, CoppeliaSim', text: 'Self-balancing bike with mathematical modelling.' },
-];
+const byDate = (a: { data: { date: Date } }, b: { data: { date: Date } }) => +b.data.date - +a.data.date;
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort(byDate).slice(0, 3);
+const books = (await getCollection('books', (b) => !b.data.draft)).sort(byDate).slice(0, 3);
 ---
 <Base>
   <header>
-    <h1>Manish S N</h1>
-    <p class="lede">Backend engineer on Zoho Mail DLP. Linux and FOSS. Apache Tika contributor. Chennai.</p>
+    <h1>Hi, I'm Manish</h1>
+    <p class="lede">I write backend code for a living, read a lot, and tinker with Linux. This is where I keep notes, book reviews and my work.</p>
     <ul class="links">
-      <li><a href={SITE.github} rel="me">GitHub</a></li>
-      <li><a href={SITE.linkedin} rel="me">LinkedIn</a></li>
-      <li><a href={`mailto:${SITE.email}`}>Email</a></li>
+      <li><a href="/work/">Work and projects</a></li>
       <li><a href="/Manish_S_N_Resume.pdf">Resume (PDF)</a></li>
+      <li><a href={SITE.github} rel="me">GitHub</a></li>
+      <li><a href={`mailto:${SITE.email}`}>Email</a></li>
     </ul>
   </header>
 
@@ -35,101 +29,29 @@ const older = [
     <p>My interests are embodied physical AI and neurosymbolic systems for robotic control. Robotics (ROS, SLAM, Sentry Bot, the BAJA electrical design) and content matching are the two threads I want to connect.</p>
   </section>
 
-  <section id="work">
-    <h2>Work</h2>
-    <p><strong>Zoho Corporation</strong>, Chennai. Member of Technical Staff, Developer (Backend), Mail DLP, since May 2024. Software Development Intern, Jan to May 2024. Mail DLP inspects mail data in transit, so latency is a hard constraint.</p>
-
-    <article class="item">
-      <h3>Attachment processing and Apache Tika</h3>
-      <p>Redesigned the attachment-processing flow of the DLP engine and own all attachment-related features. Wrote custom Tika parsers and content handlers. Upstream work in Tika added recovery of partially parsed documents, custom OCR, selective metadata inclusion and exclusion, embedded-hyperlink extraction and encrypted-file handling.</p>
-    </article>
-    <article class="item">
-      <h3>Large-rule matching throughput</h3>
-      <p>A single monolithic YARA rule covering all sensitive information types is evaluated sequentially. I proposed splitting it across servers and measured scan time against split count. In a benchmark on 4 MB of content and 300 types, scan time fell from 39.6 s to 7.2 s, with no further gain beyond eight splits. That is a benchmark figure, not a production one.</p>
-    </article>
-    <article class="item">
-      <h3>Multilingual document fingerprinting</h3>
-      <p>Built from the research literature. A custom single-pass tokenizer fuses lowercasing, stopword removal, char-gramming and hashing. Hand-written logic covers surrogate pairs, word-gram to char-gram fallback on long words, per-character break and ignore rules (in-word hyphens and apostrophes are dropped without splitting, so "mail-man" and "mailman" hash identically) and script-aware boundaries: Japanese is cut at kana-to-kanji transitions, and Chinese is treated as one word with char-gram fallback.</p>
-      <p>Against an equivalent Lucene analysis chain on 3 MB the median was 65.4 ms versus 69.3 ms, about 6% faster. The gain is modest. I wrote it for fine-grained control of behaviour: Lucene is modular and flexible, this is fused and specific.</p>
-    </article>
-    <article class="item">
-      <h3>Dictionary matching</h3>
-      <p>A modified, compressed Aho–Corasick automaton for keyword dictionary matching. Paper and patent filing in preparation.</p>
-    </article>
-    <article class="item">
-      <h3>Containerization and operations</h3>
-      <p>Containerized the DLP engine microservice with Docker and added automated certificate rotation, connection draining and central logging, none of which existed before. Leading the build migration from Ant to Gradle. Introduced local LLM inference (llama.cpp server) for custom workflows and scouted ML-based DLP classification, concluding that it needs GPU hardware to be viable.</p>
-    </article>
-
-    <h3>Skills</h3>
-    <dl class="skills">
-      <dt>Languages</dt><dd>Java, Python, C, C++, Bash, SQL</dd>
-      <dt>Content and search</dt><dd>Apache Tika, Lucene, metadata and embedded-content extraction, document fingerprinting, Aho–Corasick, regex and YARA</dd>
-      <dt>Data and messaging</dt><dd>HBase, Redis, ZooKeeper; pub/sub on an in-house Kafka-like queue (consumer side); ROS topics</dd>
-      <dt>Build and deploy</dt><dd>Docker, Gradle, Ant, Git, Mercurial, Linux, nginx; learning AWS; self-hosting on an Oracle Cloud ARM VPS</dd>
-      <dt>ML</dt><dd>llama.cpp, embedding models (BERT, DistilBERT, RoBERTa), vector databases (Milvus), fine-tuning</dd>
-    </dl>
-  </section>
-
-  <section id="open-source">
-    <h2>Open source</h2>
-    <h3>Apache Tika</h3>
-    <p>Fixes from the attachment work above, raised upstream and accepted.</p>
-    <ul>
-      <li><a href="https://issues.apache.org/jira/browse/TIKA-4459">TIKA-4459</a></li>
-      <li><a href="https://issues.apache.org/jira/projects/TIKA/issues/TIKA-4474">TIKA-4474</a></li>
-      <li>Listed as a contributor in the release pages for <a href="https://tika.apache.org/3.2.2/index.html">Tika 3.2.2</a> and <a href="https://tika.apache.org/3.3.0/index.html">Tika 3.3.0</a>.</li>
-    </ul>
-    <h3>Ubuntu</h3>
-    <p>I report bugs I run into and add to existing ones. Two I hit after an upgrade, where EAP-TLS Wi-Fi with a TPM-backed key stopped working: <a href="https://bugs.launchpad.net/ubuntu/+source/libp11/+bug/2163152">libp11 #2163152</a> and <a href="https://bugs.launchpad.net/ubuntu/+source/tpm2-pkcs11/+bug/2167891">tpm2-pkcs11 #2167891</a>.</p>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <article class="item">
-      <h3>Sentry Bot</h3>
-      <small>Final-year project · ROS, OpenCV, Arduino, C</small>
-      <p>An autonomous sentry turret with a custom target-lock algorithm. The gun locks on the target to suppress recoil-induced jitter and re-aims only when the target leaves a nested inner bounding box (a dead zone) inside the detection box.</p>
-    </article>
-    <article class="item">
-      <h3>BAJA SAE India, 2023–2024</h3>
-      <small>Head of the electrical team</small>
-      <p>Redesigned the vehicle's entire electrical system from scratch: circuit design, wiring logic, troubleshooting and safety. It passed all technical inspections, and in the final round the vehicle completed 20 laps without breaking down.</p>
-    </article>
-    <article class="item">
-      <h3>Self-hosted services</h3>
-      <small>Oracle Cloud free-tier ARM VPS · nginx</small>
-      <p>Calibre-Web (my library, synced to Android and a Kobo through KOSync and native Kobo sync) and Vikunja (tasks, synced on Android over CalDAV with DAVx5 and tasks.org).</p>
-    </article>
-    <details>
-      <summary>Older projects</summary>
+  <section id="writing">
+    <h2>Writing</h2>
+    {posts.length === 0 ? <p class="meta">Nothing yet. <a href="/rss.xml">RSS</a> will tell you when there is.</p> : (
       <ul class="plain">
-        {older.map((p) => (
-          <li>
-            {p.href ? <a href={p.href}>{p.name}</a> : <strong>{p.name}</strong>}
-            <small> · {p.stack}</small><br />{p.text}
-          </li>
+        {posts.map((p) => (
+          <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><br /><small>{p.data.date.toISOString().slice(0, 10)} · {p.data.description}</small></li>
         ))}
       </ul>
-      {repos.length > 0 && (
-        <p class="meta">GitHub: {repos.map((r, i) => (<>{i > 0 && ', '}<a href={r.url}>{r.name}</a> ({r.stars}★)</>))}</p>
-      )}
-    </details>
+    )}
+    <p><a href="/blog/">All posts</a> · <a href="/rss.xml">RSS</a></p>
   </section>
 
-  <section id="honours">
-    <h2>Education, honours and activities</h2>
-    <p><strong>B.E. Robotics &amp; Automation</strong>, Anna University (Rajalakshmi Engineering College, founding batch), 2020–2024. CGPA 8.51, First Class with Distinction.</p>
-    <ul>
-      <li>WorldSkills India, Cloud Computing (Skill 14): currently competing; completed the TNSkills district round in 2026.</li>
-      <li>State 2nd, Thulir Vinadi Vina science quiz (2019); district and zonal 1st (2018, 2019).</li>
-      <li>First prize, INSPIRE Internship Camp, Department of Science and Technology (2018).</li>
-      <li>Tamil Nadu Science Congress expo, 2016–2019, with research reports on varied topics.</li>
-      <li>Secretary, Thulir Galileo Galilei science club (2017–2019); admin and organizer of Bookcrush, a Telegram book club; Public Relations Officer, Association for Undergraduates of Robotics and Automation (AURA).</li>
-      <li>NPTEL: Introduction to Internet of Things (2023); Functional and Conceptual Design (2022).</li>
-    </ul>
+  <section id="books">
+    <h2>Books</h2>
+    {books.length === 0 ? <p class="meta">Reviews coming. Meanwhile: <a href={SITE.goodreads} rel="me">Goodreads</a>, <a href={SITE.hardcover} rel="me">Hardcover</a>.</p> : (
+      <ul class="plain">
+        {books.map((b) => (
+          <li><a href={`/books/${b.id}/`}>{b.data.title}</a>, {b.data.author}</li>
+        ))}
+      </ul>
+    )}
+    <p><a href="/books/">All reviews</a></p>
   </section>
-
   <section id="contact">
     <h2>Contact</h2>
     <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a> · <a href={SITE.github} rel="me">GitHub</a> · <a href={SITE.linkedin} rel="me">LinkedIn</a> · <a href={SITE.goodreads} rel="me">Goodreads</a> · <a href={SITE.hardcover} rel="me">Hardcover</a></p>
