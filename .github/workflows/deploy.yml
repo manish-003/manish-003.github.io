@@ -12,6 +12,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      - name: Build resume PDF
+        run: |
+          curl -fsSL "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz" | tar xz
+          PATH="$PWD:$PATH" npm run resume
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
